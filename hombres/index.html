@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jennysport — Hombres</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .category-card {
+      text-align: center;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ff4d6d, #3b82f6);
+      color: white;
+      padding: 30px 10px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+      transition: transform 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .category-card:hover {
+      transform: translateY(-5px);
+    }
+  </style>
+</head>
+
+<body>
+ <header>
+  <div class="container">
+    <div class="brand">
+      <!-- Enlace al índice principal del sitio -->
+      <a href="../index.html">
+        <img src="../img/logo jennysport.png" alt="Logo Jennysport" class="logo-img">
+      </a>
+    </div>
+
+    <nav>
+      <ul class="menu">
+        <!--
+          Nota: aquí he dejado el enlace "Hombres" como enlace directo a este index de hombres.
+          Si prefieres que "Hombres" abra un dropdown en otra página, cámbialo según tu estructura.
+        -->
+        <li><a href="./index.html">Hombres</a></li>
+
+        <!-- Enlace directo a Mujeres (cambia la ruta si tu estructura es distinta) -->
+        <li><a href="../mujeres/index.html">Mujeres</a></li>
+
+        <!-- Otras secciones (ajusta rutas si tus carpetas están en otra ubicación) -->
+        <li><a href="../sudaderas/index.html">Sudaderas</a></li>
+        <li><a href="../accesorios/index.html">Accesorios</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+  <main>
+    <h1 style="text-align:center;margin:30px 0;">Hombres — Categorías</h1>
+
+    <div class="category-grid">
+      <!--
+        Rutas a subcategorías dentro de /hombres/
+        Asegúrate de que existan las carpetas y un archivo index.html dentro de cada una.
+        Si no existen aún, puedes crear la carpeta y copiar el template de las otras secciones.
+      -->
+      <a href="./chaquetas-busos/index.html" class="category-card">Chaquetas y busos</a>
+      <a href="./oversized/index.html" class="category-card">Oversized</a>
+      <a href="./pantalones/index.html" class="category-card">Pantalones</a>
+      <a href="./polos/index.html" class="category-card">Polos</a>
+    </div>
+  </main>
+
+  <footer>
+    © 2025 Jennysport — Powered by <span>ZOWL WEB DESIGN</span>
+  </footer>
+</body>
+</html>

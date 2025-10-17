@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jennysport — Moda Deportiva</title>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="container">
+      <div class="brand">
+        <img src="img/logo jennysport.png" alt="Logo Jennysport" class="logo-img" />
+      </div>
+
+      <div class="nav-wrapper">
+        <button class="menu-toggle" onclick="toggleNav()">☰ Menú</button>
+        <nav>
+          <ul id="mainNav">
+            <li>
+              <a href="#" onclick="toggleSubmenu(event)">Hombres</a>
+              <div class="submenu">
+                <a href="hombres/chaquetas-busos/index.html">Chaquetas y Busos</a>
+                <a href="hombres/oversized/index.html">Oversized</a>
+                <a href="hombres/pantalones/index.html">Pantalones</a>
+                <a href="hombres/polos/index.html">Polos</a>
+              </div>
+            </li>
+            <li>
+              <a href="#" onclick="toggleSubmenu(event)">Mujeres</a>
+              <div class="submenu">
+                <a href="mujeres/chaquetas-chaleco/index.html">Chaquetas y Chaleco</a>
+                <a href="mujeres/camisetas/index.html">Camisetas</a>
+                <a href="mujeres/pantalones/index.html">Pantalones</a>
+              </div>
+            </li>
+            <li>
+              <a href="#" onclick="toggleSubmenu(event)">Sudaderas</a>
+              <div class="submenu">
+                <a href="sudaderas/sudaderas-nuevas/index.html">Sudaderas - Nuevas</a>
+                <!--<a href="sudaderas/populares/index.html">Sudaderas - Populares</a>-->
+                <!--<a href="sudaderas/ofertas/index.html">Sudaderas - Ofertas</a>-->
+              </div>
+            </li>
+            <li>
+              <a href="#" onclick="toggleSubmenu(event)">Accesorios</a>
+              <div class="submenu">
+                <a href="accesorios/gorras/index.html">Gorras</a>
+               <!-- <a href="accesorios/bolsos/index.html">Bolsos</a>-->
+               <!--<a href="accesorios/calcetines/index.html">Calcetines</a> --> 
+              </div>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <main>
+    <section class="hero">
+      <h1>Tu estilo, tu movimiento</h1>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    © 2025 Jennysport — Powered by <span>ZOWL WEB DESIGN</span>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script>
+    function toggleNav() {
+      const nav = document.getElementById('mainNav');
+      nav.style.display = (nav.style.display === 'flex') ? 'none' : 'flex';
+    }
+
+    function toggleSubmenu(event) {
+      event.preventDefault();
+      const li = event.target.closest('li');
+
+      document.querySelectorAll('nav li').forEach(item => {
+        if (item !== li) item.classList.remove('active');
+      });
+
+      li.classList.toggle('active');
+    }
+
+    document.addEventListener('click', function(e) {
+      const isMenuClick = e.target.closest('nav');
+      if (!isMenuClick) {
+        document.querySelectorAll('nav li').forEach(li => li.classList.remove('active'));
+      }
+    });
+  </script>
+</body>
+</html>
+
+ 
+

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jennysport — Chaquetas-Chaleco</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+ <header>
+  <div class="container nav-wrapper">
+    <div class="brand">
+      <!-- Ajusta la ruta al index según la profundidad de la carpeta (ej: ../../index.html) -->
+      <a href="../../index.html" class="brand-link">
+        <img src="../../img/logo jennysport.png" alt="Logo Jennysport" class="logo-img">
+      </a>
+    </div>
+
+    <!-- BOTÓN HAMBURGUESA (siempre debe existir y tener id="menuToggle") -->
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+
+    <nav>
+      <ul id="mainNav" class="nav-list">
+        <li><a href="../../index.html">Inicio</a></li>
+        <li><a href="../../hombres/index.html">Hombres</a></li>
+        <li><a href="../../mujeres/index.html">Mujeres</a></li>
+        <li><a href="../../sudaderas/index.html">Sudaderas</a></li>
+        <li><a href="../../accesorios/index.html">Accesorios</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+
+
+  <main>
+    <section class="productos">
+      <h1>Chaquetas-Chaleco</h1>
+      <div id="productGrid" class="grid-productos"></div>
+    </section>
+  </main>
+
+  <!-- Modal producto -->
+  <div id="productModal" class="modal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true">
+      <button id="modalClose" class="modal-close" aria-label="Cerrar">×</button>
+
+      <div class="modal-media">
+        <img id="modalImage" src="" alt="Producto" />
+      </div>
+
+      <div class="modal-body">
+        <h2 id="modalName"></h2>
+        <p id="modalPrice" class="modal-price"></p>
+
+        <label for="modalSize">Selecciona talla</label>
+        <select id="modalSize" class="modal-select"></select>
+
+        <div class="modal-actions">
+          <button id="startPurchase" class="btn primary">Realizar compra</button>
+        </div>
+
+        <form id="purchaseForm" class="purchase-form" style="display:none;">
+          <input id="customerName" type="text" placeholder="Nombre del cliente" />
+          <input id="customerCity" type="text" placeholder="Ciudad" />
+          <button id="sendOrder" type="button" class="btn whatsapp">Enviar pedido</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Jennysport — Powered by <span>ZOWL WEB DESIGN</span>
+  </footer>
+
+  <!-- Script del submenú -->
+  <script>
+    function toggleSubmenu(event) {
+      event.preventDefault();
+      const li = event.target.closest('li');
+
+      // Cierra otros submenús abiertos
+      document.querySelectorAll('nav li.has-submenu').forEach(item => {
+        if (item !== li) item.classList.remove('active');
+      });
+
+      // Alterna el submenú clicado
+      li.classList.toggle('active');
+    }
+
+    // Cierra submenús si se hace clic fuera del nav
+    document.addEventListener('click', function (e) {
+      const isMenuClick = e.target.closest('nav');
+      if (!isMenuClick) {
+        document.querySelectorAll('nav li.has-submenu').forEach(li => li.classList.remove('active'));
+      }
+    });
+  </script>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
